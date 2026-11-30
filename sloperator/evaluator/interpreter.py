@@ -68,8 +68,10 @@ class Interpreter:
                     name.line,
                     keyword.lexeme if not mutable else None,
                 )
-            case Assign(name, _, value_expr):
+            case Assign(name, operator, value_expr):
                 value = self.evaluate(value_expr)
+                if operator.type is TokenType.PLUS_EQUAL:
+                    value = self.add(self.environment.get(name.lexeme, name.line), value, operator)
                 self.environment.assign(name.lexeme, value, name.line)
             case ExprStmt(expression):
                 self.evaluate(expression)
